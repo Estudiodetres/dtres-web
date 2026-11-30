@@ -1,8 +1,9 @@
 [build]
   command = "npm run build"
   publish = "dist"
-  # Solo despliega si cambia algo dentro de workplace/ (ahorra créditos de Netlify)
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+  # Despliegue manual o por build hook (mismo commit): siempre construye.
+  # Si no, solo despliega si cambia algo dentro de workplace/ (ahorra créditos de Netlify)
+  ignore = "[ \"$CACHED_COMMIT_REF\" = \"$COMMIT_REF\" ] && exit 1; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
 [build.environment]
   NODE_VERSION = "22"
 
