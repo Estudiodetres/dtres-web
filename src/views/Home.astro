@@ -202,6 +202,21 @@ const heroSizes = '(min-width: 1680px) 1520px, (min-width: 1280px) 1232px, calc(
     </div>
   </section>
 
+  <!-- INTERIORISMO (es) -->
+  {routes.interiorismo[lang] && (
+  <section class="wrap intx">
+    <div class="intx__body">
+      <p class="lbl">Arquitectura + Interiorismo</p>
+      <h2>También diseñamos lo que se vive dentro.</h2>
+      <p>Llevamos años diseñando interiores de vivienda. Esa experiencia la aplicamos a hoteles, apartamentos turísticos y espacios de hospitality: un solo equipo del edificio al último detalle.</p>
+      <a class="intx__more" href={routes.interiorismo[lang]}>Ver nuestra experiencia en interiorismo →</a>
+    </div>
+    <a class="intx__imgs" href={routes.interiorismo[lang]} aria-label="Ver interiorismo">
+      {['int-04', 'int-14', 'int-12'].map((n) => <img class="ph" src={`/img/int/${n}-sq.webp`} alt="Interiorismo de vivienda · DTRES" width="800" height="800" loading="lazy" />)}
+    </a>
+  </section>
+  )}
+
   <!-- FAQ (objeciones) -->
   <section class="wrap faq">
     <div><p class="lbl">{t.faqEyebrow}</p><h2>{t.faqTitle}</h2></div>
@@ -410,4 +425,12 @@ const heroSizes = '(min-width: 1680px) 1520px, (min-width: 1280px) 1232px, calc(
   .case__figs p { font-size: clamp(13px, 1.4vw, 16px); line-height: 1.35; color: var(--text2); max-width: 22ch; }
   .case__figs p b { display: block; color: var(--ink); font-weight: 500; }
   @media (max-width: 860px) { .case__steps { grid-template-columns: 1fr; gap: 40px; } }
+  .intx { border-top: 1px solid var(--line); padding-block: clamp(56px, 9vw, 112px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .intx__body { display: flex; flex-direction: column; gap: 16px; }
+  .intx__body h2 { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.08; max-width: 16ch; }
+  .intx__body p:not(.lbl) { font-size: 17px; line-height: 1.5; color: var(--text2); max-width: 46ch; }
+  .intx__more { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; padding-block: 10px; align-self: flex-start; }
+  .intx__imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .intx__imgs img { aspect-ratio: 1; display: block; }
+  @media (max-width: 860px) { .intx { grid-template-columns: 1fr; } }
 </style>

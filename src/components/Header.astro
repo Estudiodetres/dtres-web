@@ -10,6 +10,7 @@ const home = routes.home[lang];
 const links = [
   [`${home}#metodo`, t.nav.method],
   [routes.projects[lang], t.nav.projects],
+  ...(routes.interiorismo[lang] ? [[routes.interiorismo[lang], t.nav.interior]] : []),
   [routes.team[lang], t.nav.about],
   [routes.blog[lang], t.nav.blog],
 ];

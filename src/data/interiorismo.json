@@ -1,0 +1,170 @@
+[
+ {
+  "id": "int-01",
+  "tipo": "Vivienda",
+  "zona": "Sant Gervasi",
+  "w": 1067,
+  "h": 1600
+ },
+ {
+  "id": "int-02",
+  "tipo": "Vivienda",
+  "zona": "Sant Antoni",
+  "w": 1067,
+  "h": 1600
+ },
+ {
+  "id": "int-03",
+  "tipo": "Vivienda",
+  "zona": "Sant Cugat",
+  "w": 1066,
+  "h": 1600
+ },
+ {
+  "id": "int-04",
+  "tipo": "Vivienda",
+  "zona": "Sant Antoni",
+  "w": 1600,
+  "h": 1067
+ },
+ {
+  "id": "int-05",
+  "tipo": "Vivienda",
+  "zona": "Sant Gervasi",
+  "w": 1067,
+  "h": 1600
+ },
+ {
+  "id": "int-06",
+  "tipo": "Vivienda",
+  "zona": "Eixample",
+  "w": 1067,
+  "h": 1600
+ },
+ {
+  "id": "int-07",
+  "tipo": "Vivienda",
+  "zona": "Sant Cugat",
+  "w": 1066,
+  "h": 1600
+ },
+ {
+  "id": "int-08",
+  "tipo": "Casa",
+  "zona": "Tossa de Mar",
+  "w": 1067,
+  "h": 1600
+ },
+ {
+  "id": "int-09",
+  "tipo": "Vivienda",
+  "zona": "Sant Gervasi",
+  "w": 1067,
+  "h": 1600
+ },
+ {
+  "id": "int-10",
+  "tipo": "Vivienda",
+  "zona": "Sant Antoni",
+  "w": 1600,
+  "h": 1067
+ },
+ {
+  "id": "int-11",
+  "tipo": "Vivienda",
+  "zona": "Eixample",
+  "w": 1600,
+  "h": 1067
+ },
+ {
+  "id": "int-12",
+  "tipo": "Vivienda",
+  "zona": "Sant Antoni",
+  "w": 1067,
+  "h": 1600
+ },
+ {
+  "id": "int-13",
+  "tipo": "Vivienda",
+  "zona": "Barcelona",
+  "w": 1067,
+  "h": 1600
+ },
+ {
+  "id": "int-14",
+  "tipo": "Vivienda",
+  "zona": "Eixample",
+  "w": 1600,
+  "h": 1067
+ },
+ {
+  "id": "int-15",
+  "tipo": "Vivienda",
+  "zona": "Barcelona",
+  "w": 1600,
+  "h": 1067
+ },
+ {
+  "id": "int-16",
+  "tipo": "Vivienda",
+  "zona": "Barcelona",
+  "w": 1067,
+  "h": 1600
+ },
+ {
+  "id": "int-17",
+  "tipo": "Vivienda",
+  "zona": "Eixample",
+  "w": 1600,
+  "h": 1067
+ },
+ {
+  "id": "int-18",
+  "tipo": "Vivienda",
+  "zona": "Sant Antoni",
+  "w": 1600,
+  "h": 1067
+ },
+ {
+  "id": "int-19",
+  "tipo": "Vivienda",
+  "zona": "Eixample",
+  "w": 1067,
+  "h": 1600
+ },
+ {
+  "id": "int-20",
+  "tipo": "Vivienda",
+  "zona": "Eixample",
+  "w": 1067,
+  "h": 1600
+ },
+ {
+  "id": "int-21",
+  "tipo": "Vivienda",
+  "zona": "Sant Antoni",
+  "w": 1067,
+  "h": 1600
+ },
+ {
+  "id": "int-22",
+  "tipo": "Vivienda",
+  "zona": "Eixample",
+  "w": 1600,
+  "h": 1067
+ },
+ {
+  "id": "int-23",
+  "tipo": "Vivienda",
+  "zona": "Eixample",
+  "w": 1067,
+  "h": 1600
+ },
+ {
+  "id": "int-24",
+  "tipo": "Vivienda",
+  "zona": "Barcelona",
+  "w": 1067,
+  "h": 1600
+ }
+]
