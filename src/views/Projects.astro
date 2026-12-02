@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactForm from '../components/ContactForm.astro';
-import InteriorGrid from '../components/InteriorGrid.astro';
+import fotosInt from '../data/interiorismo.json';
 import { getContent } from '../data/i18n-content.js';
 import { ui, routes, fmt as fmtL, projectDetail } from '../i18n/index.js';
 import { srcset } from '../lib/img.js';
@@ -89,8 +89,22 @@ const listLd = {
 
   {lang === 'es' && (
   <section id="interiorismo" class="wrap pj-int">
-    <div class="pj-sec__head"><p class="lbl">Interiorismo · FF&E</p><h2>Arquitectura interior</h2><p>Llevamos años diseñando interiores de vivienda en Barcelona. Esa misma sensibilidad por los materiales, la luz y el detalle la llevamos a hoteles, apartamentos turísticos y espacios de hospitality.</p></div>
-    <InteriorGrid />
+    <div class="pj-sec__head"><p class="lbl">Arquitectura interior · Vivienda</p><h2>Más proyectos</h2><p>Interiores de vivienda que hemos diseñado y construido en Barcelona y alrededores. La misma sensibilidad por los materiales, la luz y el detalle que llevamos a hoteles, apartamentos turísticos y espacios de hospitality.</p></div>
+    <div class="pj__grid pj-more">
+      {fotosInt.map((f) => (
+        <article>
+          <button type="button" class="pj-more__btn" data-full={`/img/int/${f.id}.webp`} data-cap={`${f.tipo} · ${f.zona}`} aria-label={`Ampliar · ${f.tipo} · ${f.zona}`}><img class="ph" src={`/img/int/${f.id}-45.webp`} alt={`Arquitectura interior · ${f.tipo} · ${f.zona}`} width="600" height="750" loading="lazy" decoding="async" /></button>
+          <h2>{f.tipo}</h2>
+          <p>{f.zona}</p>
+        </article>
+      ))}
+    </div>
+  <dialog class="in-lb" aria-label="Foto ampliada">
+    <button type="button" class="in-lb__x" aria-label="Cerrar">×</button>
+    <button type="button" class="in-lb__nav in-lb__prev" aria-label="Anterior">‹</button>
+    <figure><img alt="" /><figcaption></figcaption></figure>
+    <button type="button" class="in-lb__nav in-lb__next" aria-label="Siguiente">›</button>
+  </dialog>
   </section>
   )}
 
@@ -103,7 +117,7 @@ const listLd = {
 </Base>
 <script>
   const btns = document.querySelectorAll('.pj__filters button');
-  const items = document.querySelectorAll('.pj__grid article');
+  const items = document.querySelectorAll('#arquitectura .pj__grid article');
   btns.forEach((b) => b.addEventListener('click', () => {
     const f = b.dataset.f;
     btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -119,6 +133,24 @@ const listLd = {
     b.setAttribute('aria-pressed', String(on));
     b.closest('.ba').classList.toggle('is-before', on);
   }));
+</script>
+<script>
+  const grid = document.querySelector('.pj-more');
+  if (grid) {
+    const items = [...grid.children];
+    for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
+    items.forEach((el) => grid.appendChild(el));
+    const lb = document.querySelector('.in-lb');
+    const img = lb.querySelector('img'), cap = lb.querySelector('figcaption');
+    let cur = 0;
+    const show = (i) => { const all = [...grid.children]; cur = (i + all.length) % all.length; const b = all[cur].querySelector('button'); img.src = b.dataset.full; img.alt = b.dataset.cap; cap.textContent = b.dataset.cap; };
+    grid.addEventListener('click', (e) => { const b = e.target.closest('button')?.closest('article'); if (!b) return; show([...grid.children].indexOf(b)); lb.showModal(); });
+    lb.querySelector('.in-lb__x').addEventListener('click', () => lb.close());
+    lb.querySelector('.in-lb__prev').addEventListener('click', () => show(cur - 1));
+    lb.querySelector('.in-lb__next').addEventListener('click', () => show(cur + 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+    document.addEventListener('keydown', (e) => { if (!lb.open) return; if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+  }
 </script>
 <style>
   .pj-hero { padding-block: clamp(48px, 8vw, 96px) 56px; display: flex; flex-direction: column; gap: 24px; }
@@ -185,4 +217,14 @@ const listLd = {
   .pj-case__txt p { display: grid; grid-template-columns: 140px 1fr; gap: 16px; font-size: 16px; line-height: 1.5; }
   @media (max-width: 860px) { .pj-case__body { grid-template-columns: 1fr; } .pj-case__txt p { grid-template-columns: 1fr; gap: 4px; } }
   .pj-badge { align-self: flex-start; font-size: 12px; letter-spacing: .06em; padding: 5px 10px; background: #202124; color: #eaeae4; }
+  .pj-more__btn { padding: 0; border: 0; background: none; cursor: zoom-in; display: block; width: 100%; }
+  .pj-more__btn img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+  .in-lb { border: 0; padding: 0; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; background: rgba(20,20,22,.94); color: var(--bone); }
+  .in-lb[open] { display: flex; align-items: center; justify-content: center; }
+  .in-lb figure { margin: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .in-lb img { max-width: 86vw; max-height: 82vh; object-fit: contain; }
+  .in-lb figcaption { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--sage); }
+  .in-lb__x { position: absolute; top: 12px; right: 16px; font-size: 36px; background: none; border: 0; color: inherit; width: 48px; height: 48px; cursor: pointer; }
+  .in-lb__nav { position: absolute; top: 50%; transform: translateY(-50%); font-size: 44px; background: none; border: 0; color: inherit; width: 56px; height: 72px; cursor: pointer; }
+  .in-lb__prev { left: 8px; } .in-lb__next { right: 8px; }
 </style>
