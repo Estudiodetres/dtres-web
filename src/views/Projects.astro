@@ -5,14 +5,30 @@ import InteriorGrid from '../components/InteriorGrid.astro';
 import { getContent } from '../data/i18n-content.js';
 import { ui, routes, fmt as fmtL, projectDetail } from '../i18n/index.js';
 import { srcset } from '../lib/img.js';
-import { site } from '../data/content.js';
+import { site, featured } from '../data/content.js';
 
 const { lang = 'es' } = Astro.props;
 const { allProjects, statusLabels } = getContent(lang);
 const t = ui[lang].projects;
 const fmt = (n) => fmtL(n, lang);
 const st = (s) => (s && statusLabels ? statusLabels[s] ?? s : s === 'En obra' || s === 'En licitación' || s === 'En viabilidad' ? 'En curso' : s);
-const filters = Object.entries(t.filters);
+const es = lang === 'es';
+const filters = es ? [['todos', 'Todos'], ['completo', 'Edificio + interior'], ['patrimonio', 'Patrimonio catalogado'], ['cambio', 'Cambio de uso'], ['oficinas', 'Oficinas'], ['residencias', 'Residencial y hotel'], ['equipamientos', 'Equipamientos'], ['curso', 'En curso']] : Object.entries(t.filters);
+// Proyectos con edificio + interior (a confirmar por DTRES)
+const completo = (p) => (p.client === 'IESE Business School' && p.m2 === 1000) || p.client === 'Colegio Mayor Universitario Bonaigua' || (p.client === 'Fundació Familiar Catalana' && p.use === 'Oficinas');
+const pasos = [
+  ['01', 'Viabilidad y CAPEX', 'Qué se puede hacer con el edificio, qué licencias necesita y cuánto cuesta.'],
+  ['02', 'Rehabilitación', 'Proyecto, permisos y obra del edificio: estructura, fachadas, instalaciones y cambio de uso.'],
+  ['03', 'Arquitectura interior', 'Concepto, materiales, mobiliario a medida y FF&E.'],
+  ['04', 'Entrega', 'El activo listo para alquilar, operar o vender.'],
+];
+const c = featured.case;
+const caso = [
+  { img: '/img/iese-l-inicio.jpg', lbl: 'Antes', alt: 'IESE Edificio L antes de la obra' },
+  { img: '/img/iese-l-obra.jpg', lbl: 'Obra', alt: 'IESE Edificio L durante la obra' },
+  { img: '/img/hero-iese-d.jpg', lbl: 'Edificio', alt: 'IESE Edificio L rehabilitado' },
+  { img: '/img/hero-iese-in2-d.jpg', lbl: 'Interior', alt: 'Interior del IESE Edificio L' },
+];
 const total = allProjects.reduce((a, p) => a + (p.m2 || 0), 0);
 const m2 = (p) => (p.m2 ? ` · ${fmt(p.m2)} m²` : '');
 const listLd = {
@@ -22,14 +38,31 @@ const listLd = {
 ---
 <Base title={t.metaTitle} description={t.metaDesc(allProjects.length, fmt(Math.floor(total / 1000) * 1000))} jsonLd={[listLd]} lang={lang} alternates={routes.projects}>
   <section class="wrap pj-hero">
-    <p class="lbl">{t.eyebrow}</p>
-    <h1>{t.title}</h1>
-    <p class="pj-hero__sub">{t.sub}</p>
-    {lang === 'es' && <nav class="pj-jump" aria-label="Secciones"><a href="#arquitectura"><span class="lbl">Arquitectura</span>Transformación arquitectónica ↓</a><a href="#interiorismo"><span class="lbl">Interiorismo</span>Transformación interior ↓</a></nav>}
+    <p class="lbl">{es ? 'Proyectos · Transformación de activos' : t.eyebrow}</p>
+    <h1>{es ? 'Del edificio al último detalle.' : t.title}</h1>
+    <p class="pj-hero__sub">{es ? 'Rehabilitamos edificios enteros y diseñamos su interior. Un solo equipo, de la licencia a la entrega lista para operar.' : t.sub}</p>
   </section>
 
+  {es && (
+  <section class="wrap pj-steps" aria-label="Un solo equipo">
+    <ol>{pasos.map(([n, h, p]) => <li><span class="pj-steps__n">{n}</span><strong>{h}</strong><span>{p}</span></li>)}</ol>
+    <p class="pj-steps__claim">Un interlocutor, un calendario, un presupuesto.</p>
+  </section>
+
+  <section id="casos" class="wrap pj-case">
+    <div class="pj-sec__head"><p class="lbl">Caso destacado · Edificio + interior</p><h2>{c.title}</h2><p>{c.subtitle}</p></div>
+    <div class="pj-case__seq">
+      {caso.map((x, i) => <figure><img class="ph" src={x.img} srcset={srcset(x.img)} sizes="(min-width: 860px) 25vw, 50vw" alt={x.alt} loading="lazy" /><figcaption><span>{String(i + 1).padStart(2, '0')}</span>{x.lbl}</figcaption></figure>)}
+    </div>
+    <div class="pj-case__body">
+      <div class="pj-case__fig">{c.figures.map((f) => <div><strong>{f.n}</strong><span>{f.t}</span><small>{f.s}</small></div>)}</div>
+      <div class="pj-case__txt">{c.steps.map((s) => <p><span class="lbl">{s.label}</span>{s.text}</p>)}</div>
+    </div>
+  </section>
+  )}
+
   <section id="arquitectura" class="wrap pj">
-    {lang === 'es' && <div class="pj-sec__head"><p class="lbl">Arquitectura</p><h2>Transformación arquitectónica</h2><p>Edificios catalogados, residencias, oficinas y equipamientos. Del análisis de viabilidad a la entrega de llaves.</p></div>}
+    {es && <div class="pj-sec__head"><p class="lbl">Rehabilitación de edificios · {allProjects.length} proyectos</p><h2>Todos los proyectos</h2><p>Busca un edificio parecido al tuyo: filtra por uso o por tipo de intervención. La etiqueta <b>Edificio + interior</b> marca los proyectos en los que hicimos la rehabilitación y el interiorismo.</p></div>}
     <div class="pj__filters" role="group" aria-label={t.filterLabel}>
       {filters.map(([k, l], i) => <button type="button" data-f={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
     </div>
@@ -39,7 +72,7 @@ const listLd = {
     </div>
     <div class="pj__grid">
       {allProjects.map((p) => (
-        <article data-cat={p.cat} data-heritage={p.heritage ? '1' : '0'} data-cambio={p.tag === 'Cambio de uso' ? '1' : '0'} data-curso={p.status ? '1' : '0'} class={p.img ? '' : 'noimg'}>
+        <article data-completo={completo(p) ? '1' : '0'} data-cat={p.cat} data-heritage={p.heritage ? '1' : '0'} data-cambio={p.tag === 'Cambio de uso' ? '1' : '0'} data-curso={p.status ? '1' : '0'} class={p.img ? '' : 'noimg'}>
           {p.img && p.slug
             ? <div class={p.ba ? 'pj__media ba' : 'pj__media'}><a class="pj__link" href={`${routes.projects[lang]}${p.slug}/`}><img class={p.bw ? "ph bw" : "ph"} src={p.img} srcset={srcset(p.img)} sizes="(min-width: 860px) 33vw, 50vw" alt={`${p.use} · ${p.client}`} width="600" height="750" loading="lazy" />{p.ba && <img class="ph ba__before" src={`/img/wpc-${p.ba}-antes.jpg`} srcset={srcset(`/img/wpc-${p.ba}-antes.jpg`)} sizes="(min-width: 860px) 33vw, 50vw" alt={`${projectDetail[lang].before} · ${p.client}`} width="600" height="750" loading="lazy" />}</a>{p.ba && <button class="ba__toggle" type="button" aria-pressed="false"><span>{projectDetail[lang].before}</span><span>{projectDetail[lang].after}</span></button>}</div>
             : p.img
@@ -47,6 +80,7 @@ const listLd = {
             : <div class="pj__ph"><span>{st(p.status) ?? t.project}</span>{p.m2 && <strong>{fmt(p.m2)} m²</strong>}</div>}
           <h2>{p.slug ? <a href={`${routes.projects[lang]}${p.slug}/`}>{p.use}{m2(p)}</a> : <>{p.use}{m2(p)}</>}</h2>
           <p>{p.client}</p>
+          {es && completo(p) && <span class="pj-badge">Edificio + interior</span>}
           {(p.heritage || p.tag || (p.img && p.status)) && <span class="lbl">{[p.img && st(p.status), p.tag && st(p.tag), p.heritage && t.heritage].filter(Boolean).join(' · ')}</span>}
         </article>
       ))}
@@ -55,14 +89,14 @@ const listLd = {
 
   {lang === 'es' && (
   <section id="interiorismo" class="wrap pj-int">
-    <div class="pj-sec__head"><p class="lbl">Interiorismo</p><h2>Transformación interior</h2><p>Llevamos años diseñando interiores de vivienda en Barcelona. Esa misma sensibilidad por los materiales, la luz y el detalle la llevamos a hoteles, apartamentos turísticos y espacios de hospitality.</p></div>
+    <div class="pj-sec__head"><p class="lbl">Interiorismo · FF&E</p><h2>Arquitectura interior</h2><p>Llevamos años diseñando interiores de vivienda en Barcelona. Esa misma sensibilidad por los materiales, la luz y el detalle la llevamos a hoteles, apartamentos turísticos y espacios de hospitality.</p></div>
     <InteriorGrid />
   </section>
   )}
 
   <section id="contacto" class="dark">
     <div class="wrap pj-cta">
-      <h2>{ui[lang].home.ctaTitle}</h2>
+      <h2>{es ? '¿Tienes un edificio que transformar? Te decimos qué necesita y cuánto cuesta, del edificio al último detalle.' : ui[lang].home.ctaTitle}</h2>
       <ContactForm origen="proyectos" lang={lang} />
     </div>
   </section>
@@ -74,7 +108,7 @@ const listLd = {
     const f = b.dataset.f;
     btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     items.forEach((it) => {
-      const show = f === 'todos' || (f === 'curso' ? it.dataset.curso === '1' : f === 'patrimonio' ? it.dataset.heritage === '1' : f === 'cambio' ? it.dataset.cambio === '1' : it.dataset.cat === f);
+      const show = f === 'todos' || (f === 'completo' ? it.dataset.completo === '1' : false) || (f === 'curso' ? it.dataset.curso === '1' : f === 'patrimonio' ? it.dataset.heritage === '1' : f === 'cambio' ? it.dataset.cambio === '1' : it.dataset.cat === f);
       it.hidden = !show;
     });
     const wp = document.querySelector('.pj__wp');
@@ -120,13 +154,35 @@ const listLd = {
   .pj__grid h2 { font-size: 22px; font-weight: 500; line-height: 1.2; }
   .pj__grid p { color: var(--text2); }
   .pj-cta { padding-block: clamp(64px, 10vw, 112px); display: flex; flex-direction: column; gap: 32px; } .pj-cta h2 { font-size: clamp(32px, 4vw, 56px); }
-  .pj-jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; max-width: 760px; }
-  .pj-jump a { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid var(--line); text-decoration: none; font-size: 19px; font-weight: 500; }
-  .pj-jump a:hover { background: var(--card); }
   @media (max-width: 520px) { .pj-jump { grid-template-columns: 1fr; } }
   .pj-sec__head { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 40px; }
   .pj-sec__head h2 { font-size: clamp(32px, 4vw, 56px); line-height: 1.05; letter-spacing: -.01em; }
   .pj-sec__head > p:last-child { font-size: 18px; line-height: 1.5; color: var(--text2); max-width: 60ch; }
   .pj-int { padding-block: 0 clamp(72px, 10vw, 120px); display: flex; flex-direction: column; gap: 32px; scroll-margin-top: 16px; }
   #arquitectura { scroll-margin-top: 16px; }
+  .pj-steps { padding-bottom: clamp(56px, 8vw, 96px); display: flex; flex-direction: column; gap: 28px; }
+  .pj-steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--ink, #202124); }
+  .pj-steps li { display: flex; flex-direction: column; gap: 8px; padding: 20px 24px 0 0; position: relative; }
+  .pj-steps li:not(:last-child)::after { content: '→'; position: absolute; right: 12px; top: 18px; color: var(--muted); }
+  .pj-steps__n { font-size: 13px; letter-spacing: .1em; color: var(--muted); }
+  .pj-steps strong { font-weight: 500; font-size: 20px; }
+  .pj-steps li > span:last-child { color: var(--text2); font-size: 15px; line-height: 1.5; max-width: 30ch; }
+  .pj-steps__claim { font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.01em; }
+  @media (max-width: 860px) { .pj-steps ol { grid-template-columns: 1fr 1fr; row-gap: 24px; } .pj-steps li::after { display: none; } }
+  @media (max-width: 520px) { .pj-steps ol { grid-template-columns: 1fr; } }
+  .pj-case { padding-bottom: clamp(72px, 10vw, 120px); display: flex; flex-direction: column; gap: 32px; }
+  .pj-case__seq { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pj-case__seq figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .pj-case__seq img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
+  .pj-case__seq figcaption { font-size: 14px; display: flex; gap: 10px; } .pj-case__seq figcaption span { color: var(--muted); }
+  @media (max-width: 860px) { .pj-case__seq { grid-template-columns: 1fr 1fr; } }
+  .pj-case__body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; border-top: 1px solid var(--line); padding-top: 32px; }
+  .pj-case__fig { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-content: start; }
+  .pj-case__fig div { display: flex; flex-direction: column; gap: 4px; }
+  .pj-case__fig strong { font-size: clamp(32px, 3.6vw, 52px); font-weight: 400; letter-spacing: -.02em; line-height: 1; }
+  .pj-case__fig span { font-weight: 500; } .pj-case__fig small { color: var(--text2); font-size: 14px; }
+  .pj-case__txt { display: flex; flex-direction: column; gap: 16px; }
+  .pj-case__txt p { display: grid; grid-template-columns: 140px 1fr; gap: 16px; font-size: 16px; line-height: 1.5; }
+  @media (max-width: 860px) { .pj-case__body { grid-template-columns: 1fr; } .pj-case__txt p { grid-template-columns: 1fr; gap: 4px; } }
+  .pj-badge { align-self: flex-start; font-size: 12px; letter-spacing: .06em; padding: 5px 10px; background: #202124; color: #eaeae4; }
 </style>
