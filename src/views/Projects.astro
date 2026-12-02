@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactForm from '../components/ContactForm.astro';
+import InteriorGrid from '../components/InteriorGrid.astro';
 import { getContent } from '../data/i18n-content.js';
 import { ui, routes, fmt as fmtL, projectDetail } from '../i18n/index.js';
 import { srcset } from '../lib/img.js';
@@ -24,9 +25,11 @@ const listLd = {
     <p class="lbl">{t.eyebrow}</p>
     <h1>{t.title}</h1>
     <p class="pj-hero__sub">{t.sub}</p>
+    {lang === 'es' && <nav class="pj-jump" aria-label="Secciones"><a href="#arquitectura"><span class="lbl">Arquitectura</span>Transformación arquitectónica ↓</a><a href="#interiorismo"><span class="lbl">Interiorismo</span>Transformación interior ↓</a></nav>}
   </section>
 
-  <section class="wrap pj">
+  <section id="arquitectura" class="wrap pj">
+    {lang === 'es' && <div class="pj-sec__head"><p class="lbl">Arquitectura</p><h2>Transformación arquitectónica</h2><p>Edificios catalogados, residencias, oficinas y equipamientos. Del análisis de viabilidad a la entrega de llaves.</p></div>}
     <div class="pj__filters" role="group" aria-label={t.filterLabel}>
       {filters.map(([k, l], i) => <button type="button" data-f={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
     </div>
@@ -49,6 +52,13 @@ const listLd = {
       ))}
     </div>
   </section>
+
+  {lang === 'es' && (
+  <section id="interiorismo" class="wrap pj-int">
+    <div class="pj-sec__head"><p class="lbl">Interiorismo</p><h2>Transformación interior</h2><p>Llevamos años diseñando interiores de vivienda en Barcelona. Esa misma sensibilidad por los materiales, la luz y el detalle la llevamos a hoteles, apartamentos turísticos y espacios de hospitality.</p></div>
+    <InteriorGrid />
+  </section>
+  )}
 
   <section id="contacto" class="dark">
     <div class="wrap pj-cta">
@@ -110,4 +120,13 @@ const listLd = {
   .pj__grid h2 { font-size: 22px; font-weight: 500; line-height: 1.2; }
   .pj__grid p { color: var(--text2); }
   .pj-cta { padding-block: clamp(64px, 10vw, 112px); display: flex; flex-direction: column; gap: 32px; } .pj-cta h2 { font-size: clamp(32px, 4vw, 56px); }
+  .pj-jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; max-width: 760px; }
+  .pj-jump a { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid var(--line); text-decoration: none; font-size: 19px; font-weight: 500; }
+  .pj-jump a:hover { background: var(--card); }
+  @media (max-width: 520px) { .pj-jump { grid-template-columns: 1fr; } }
+  .pj-sec__head { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 40px; }
+  .pj-sec__head h2 { font-size: clamp(32px, 4vw, 56px); line-height: 1.05; letter-spacing: -.01em; }
+  .pj-sec__head > p:last-child { font-size: 18px; line-height: 1.5; color: var(--text2); max-width: 60ch; }
+  .pj-int { padding-block: 0 clamp(72px, 10vw, 120px); display: flex; flex-direction: column; gap: 32px; scroll-margin-top: 16px; }
+  #arquitectura { scroll-margin-top: 16px; }
 </style>

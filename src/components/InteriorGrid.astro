@@ -1,10 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import ContactForm from '../components/ContactForm.astro';
-import { routes } from '../i18n/index.js';
 import fotos from '../data/interiorismo.json';
-
-const lang = 'es';
 const servicios = [
   ['Concepto y ambiente', 'Definimos qué tiene que sentir quien entra: el carácter del espacio antes que los muebles.'],
   ['Materiales y acabados', 'Paletas sobrias, materiales nobles y detalles que aguantan el uso intensivo.'],
@@ -13,26 +8,14 @@ const servicios = [
   ['FF&E y compras', 'Selección, presupuesto y compra de mobiliario, textiles y equipamiento.'],
 ];
 ---
-<Base title="Interiorismo · Vivienda y hospitality en Barcelona · DTRES" description="Interiorismo residencial y de hospitality en Barcelona. Diseñamos interiores donde la gente quiere quedarse: concepto, materiales, mobiliario a medida, iluminación y FF&E." lang={lang} alternates={routes.interiorismo}>
-  <section class="wrap in-hero">
-    <p class="lbl">Interiorismo · Vivienda y hospitality</p>
-    <h1>Espacios donde la gente quiere quedarse.</h1>
-    <p class="in-hero__sub">Llevamos años diseñando interiores de vivienda en Barcelona. Esa misma sensibilidad por los materiales, la luz y el detalle es la que llevamos a hoteles, apartamentos turísticos y espacios de hospitality.</p>
-    <div class="in-hero__ctas"><a class="btn" href="#contacto">Hablemos de tu proyecto</a><a class="in-hero__link" href="#galeria">Ver proyectos ↓</a></div>
-  </section>
-
-  <section class="wrap in-svc">
+  <div class="in-svc">
     <p class="lbl">Qué incluye</p>
     <ol>
       {servicios.map(([h, p], i) => <li><span class="in-svc__n">{String(i + 1).padStart(2, '0')}</span><strong>{h}</strong><span>{p}</span></li>)}
     </ol>
-  </section>
+  </div>
 
-  <section id="galeria" class="wrap in-gal">
-    <div class="in-gal__head">
-      <div><p class="lbl">Experiencia en vivienda</p><h2>Interiores que ya están habitados.</h2></div>
-      <p>Una selección de viviendas que hemos diseñado y construido en Barcelona y alrededores. Pulsa una foto para verla entera.</p>
-    </div>
+  <div class="in-gal">
     <div class="in-grid" data-grid>
       {fotos.map((f) => (
         <button type="button" class="in-grid__it" data-full={`/img/int/${f.id}.webp`} data-cap={`${f.tipo} · ${f.zona}`} aria-label={`Ver foto · ${f.tipo} · ${f.zona}`}>
@@ -40,7 +23,7 @@ const servicios = [
         </button>
       ))}
     </div>
-  </section>
+  </div>
 
   <dialog class="in-lb" aria-label="Foto ampliada">
     <button type="button" class="in-lb__x" aria-label="Cerrar">×</button>
@@ -49,13 +32,6 @@ const servicios = [
     <button type="button" class="in-lb__nav in-lb__next" aria-label="Siguiente">›</button>
   </dialog>
 
-  <section id="contacto" class="dark">
-    <div class="wrap in-cta">
-      <div><p class="lbl">Consultoría gratuita · 30 min con un socio</p><h2>¿Tienes un hotel, apartamentos o un espacio de hospitality?</h2><p>Cuéntanos el proyecto. Te diremos cómo lo plantearíamos, cuánto puede costar y por dónde empezar.</p></div>
-      <ContactForm origen="interiorismo" lang={lang} />
-    </div>
-  </section>
-</Base>
 <script>
   const grid = document.querySelector('[data-grid]');
   if (grid) {
@@ -75,13 +51,8 @@ const servicios = [
   }
 </script>
 <style>
-  .in-hero { padding-block: clamp(48px, 8vw, 96px) clamp(40px, 6vw, 72px); display: flex; flex-direction: column; gap: 24px; }
-  .in-hero h1 { font-size: clamp(40px, 6vw, 88px); line-height: 1; letter-spacing: -.02em; max-width: 15ch; text-wrap: balance; }
-  .in-hero__sub { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; max-width: 56ch; }
-  .in-hero__ctas { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
-  .in-hero__link { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; padding-block: 12px; }
 
-  .in-svc { border-top: 1px solid var(--line); padding-block: 40px clamp(56px, 8vw, 96px); display: flex; flex-direction: column; gap: 28px; }
+  .in-svc { padding-block: 8px 40px; display: flex; flex-direction: column; gap: 28px; }
   .in-svc ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; }
   .in-svc li { display: flex; flex-direction: column; gap: 8px; }
   .in-svc__n { font-size: 13px; color: var(--muted); letter-spacing: .1em; }
@@ -90,7 +61,7 @@ const servicios = [
   @media (max-width: 1000px) { .in-svc ol { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 520px) { .in-svc ol { grid-template-columns: 1fr; gap: 24px; } }
 
-  .in-gal { padding-bottom: clamp(72px, 10vw, 120px); display: flex; flex-direction: column; gap: 32px; }
+  .in-gal { display: flex; flex-direction: column; gap: 32px; }
   .in-gal__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; }
   .in-gal__head h2 { font-size: clamp(28px, 3.4vw, 48px); line-height: 1.08; margin-top: 16px; max-width: 18ch; }
   .in-gal__head > p { max-width: 42ch; color: var(--text2); font-size: 16px; }
@@ -109,8 +80,4 @@ const servicios = [
   .in-lb__nav { position: absolute; top: 50%; transform: translateY(-50%); font-size: 44px; background: none; border: 0; color: inherit; width: 56px; height: 72px; cursor: pointer; }
   .in-lb__prev { left: 8px; } .in-lb__next { right: 8px; }
 
-  .in-cta { padding-block: clamp(64px, 10vw, 120px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 48px; }
-  .in-cta > div { display: flex; flex-direction: column; gap: 16px; }
-  .in-cta h2 { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.08; }
-  .in-cta p:last-child { font-size: 18px; max-width: 44ch; }
 </style>

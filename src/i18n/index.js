@@ -9,7 +9,6 @@ export const routes = {
   projects: { es: '/proyectos/', ca: '/ca/projectes/', en: '/en/projects/' },
   team: { es: '/equipo/', ca: '/ca/equip/', en: '/en/team/' },
   blog: { es: '/blog/', ca: '/ca/blog/', en: '/en/blog/' },
-  interiorismo: { es: '/interiorismo/' },
   legal: { es: '/aviso-legal/', ca: '/ca/avis-legal/', en: '/en/legal-notice/' },
   privacy: { es: '/privacidad/', ca: '/ca/privacitat/', en: '/en/privacy/' },
   cookies: { es: '/cookies/', ca: '/ca/cookies/', en: '/en/cookies/' },
@@ -25,7 +24,7 @@ export const alt = (key) => routes[key];
 export const ui = {
   es: {
     teamPage: { metaTitle: 'Equipo · DTRES Arquitectura e Interiorismo · Barcelona', metaDesc: 'Arquitectos, interioristas y técnicos en Barcelona. Conoce a las personas que lideran tu proyecto, de la due diligence a la entrega.', eyebrow: 'Equipo · Barcelona', title: 'Las personas que llevan tu proyecto.', sub: 'Un socio responde de tu proyecto de principio a fin. Detrás, un equipo de arquitectos, interioristas y técnicos que trabaja contigo en cada fase.', partners: 'Socios', staff: 'Equipo', collab: 'Colaboradores habituales', collabText: 'Profesionales con los que trabajamos en cada obra.', more: 'Conoce al equipo →' },
-    nav: { method: 'Servicios', projects: 'Proyectos', interior: 'Interiorismo', about: 'Nosotros', blog: 'Blog' },
+    nav: { method: 'Servicios', projects: 'Proyectos', about: 'Nosotros', blog: 'Blog' },
     cta: 'Agendar llamada', ctaFree: 'Agendar llamada gratuita', seeProjects: 'Ver proyectos',
     footer: { tagline: 'Arquitectura, interiorismo, licencias y obra para edificios singulares en Catalunya.', studio: 'Estudio', contact: 'Contacto', legal: 'Legal', legalNotice: 'Aviso legal', privacy: 'Privacidad', cookies: 'Cookies', cookieSettings: 'Configurar cookies' },
     form: { name: 'Nombre', email: 'Email', phone: 'Teléfono', company: 'Empresa o entidad', profile: 'Eres', message: 'Cuéntanos qué edificio tienes y qué quieres conseguir', legal: 'Usaremos tus datos solo para responderte.', privacy: 'Política de privacidad', submit: 'Agendar llamada', hp: 'No rellenar',
