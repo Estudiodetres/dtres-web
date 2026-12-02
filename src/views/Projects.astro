@@ -93,9 +93,7 @@ const listLd = {
     <div class="pj__grid pj-more">
       {fotosInt.map((f) => (
         <article>
-          <button type="button" class="pj-more__btn" data-full={`/img/int/${f.id}.webp`} data-cap={`${f.tipo} · ${f.zona}`} aria-label={`Ampliar · ${f.tipo} · ${f.zona}`}><img class="ph" src={`/img/int/${f.id}-45.webp`} alt={`Arquitectura interior · ${f.tipo} · ${f.zona}`} width="600" height="750" loading="lazy" decoding="async" /></button>
-          <h2>{f.tipo}</h2>
-          <p>{f.zona}</p>
+          <button type="button" class="pj-more__btn" data-full={`/img/int/${f.id}.webp`} data-cap="" aria-label={`Ampliar · ${f.tipo} · ${f.zona}`}><img class="ph" src={`/img/int/${f.id}-45.webp`} alt={`Arquitectura interior · ${f.tipo} · ${f.zona}`} width="600" height="750" loading="lazy" decoding="async" /></button>
         </article>
       ))}
     </div>
@@ -217,6 +215,8 @@ const listLd = {
   .pj-case__txt p { display: grid; grid-template-columns: 140px 1fr; gap: 16px; font-size: 16px; line-height: 1.5; }
   @media (max-width: 860px) { .pj-case__body { grid-template-columns: 1fr; } .pj-case__txt p { grid-template-columns: 1fr; gap: 4px; } }
   .pj-badge { align-self: flex-start; font-size: 12px; letter-spacing: .06em; padding: 5px 10px; background: #202124; color: #eaeae4; }
+  .pj__grid.pj-more { gap: 24px; }
+  .in-lb figcaption:empty { display: none; }
   .pj-more__btn { padding: 0; border: 0; background: none; cursor: zoom-in; display: block; width: 100%; }
   .pj-more__btn img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
   .in-lb { border: 0; padding: 0; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; background: rgba(20,20,22,.94); color: var(--bone); }
