@@ -52,6 +52,11 @@ const caseLd = {
 };
 const heroSet = (n, ws) => ws.map((w) => `/img/${n}-${w}.webp ${w}w`).join(', ');
 const heroSizes = '(min-width: 1680px) 1520px, (min-width: 1280px) 1232px, calc(100vw - 48px)';
+const intx = {
+  es: { lbl: 'Arquitectura + Interiorismo', title: 'También diseñamos lo que se vive dentro.', text: 'Además de rehabilitar el edificio, diseñamos su interior: distribución, materiales, iluminación, carpintería a medida y mobiliario. Un solo equipo del edificio al último detalle.', more: 'Ver arquitectura interior', alt: 'Arquitectura interior · DTRES' },
+  ca: { lbl: 'Arquitectura + Interiorisme', title: "També dissenyem el que es viu a dins.", text: "A més de rehabilitar l'edifici, en dissenyem l'interior: distribució, materials, il·luminació, fusteria a mida i mobiliari. Un sol equip de l'edifici a l'últim detall.", more: 'Veure arquitectura interior', alt: 'Arquitectura interior · DTRES' },
+  en: { lbl: 'Architecture + Interior design', title: 'We also design what happens inside.', text: 'Beyond refurbishing the building, we design its interior: layout, materials, lighting, bespoke joinery and furniture. One team, from the building to the last detail.', more: 'See interior architecture', alt: 'Interior architecture · DTRES' },
+}[lang];
 ---
 <Base title={meta.homeTitle} description={meta.homeDesc} jsonLd={[faqLd, caseLd]} lang={lang} alternates={routes.home} preload={[{ srcset: heroSet('hero-iese-m', [480, 700, 1000]), sizes: 'calc(100vw - 48px)', media: '(max-width: 700px)' }, { srcset: heroSet('hero-iese-d', [640, 1000, 1534]), sizes: heroSizes, media: '(min-width: 701px)' }]}>
   <!-- 1. DESTINO -->
@@ -202,20 +207,18 @@ const heroSizes = '(min-width: 1680px) 1520px, (min-width: 1280px) 1232px, calc(
     </div>
   </section>
 
-  <!-- INTERIORISMO (es) -->
-  {lang === 'es' && (
+  <!-- INTERIORISMO -->
   <section class="wrap intx">
     <div class="intx__body">
-      <p class="lbl">Arquitectura + Interiorismo</p>
-      <h2>También diseñamos lo que se vive dentro.</h2>
-      <p>Llevamos años diseñando interiores de vivienda. Esa experiencia la aplicamos a hoteles, apartamentos turísticos y espacios de hospitality: un solo equipo del edificio al último detalle.</p>
-      <a class="intx__more" href={`${routes.projects[lang]}#interiorismo`}>Ver nuestra experiencia en interiorismo →</a>
+      <p class="lbl">{intx.lbl}</p>
+      <h2>{intx.title}</h2>
+      <p>{intx.text}</p>
+      <a class="intx__more" href={`${routes.projects[lang]}#interiorismo`}>{intx.more} →</a>
     </div>
-    <a class="intx__imgs" href={`${routes.projects[lang]}#interiorismo`} aria-label="Ver interiorismo">
-      {['int-01', 'int-18', 'int-15'].map((n) => <img class="ph" src={`/img/int/${n}-45.webp`} alt="Arquitectura interior · DTRES" width="720" height="900" loading="lazy" />)}
+    <a class="intx__imgs" href={`${routes.projects[lang]}#interiorismo`} aria-label={intx.more}>
+      {['int-01', 'int-18', 'int-15'].map((n) => <img class="ph" src={`/img/int/${n}-45.webp`} alt={intx.alt} width="720" height="900" loading="lazy" />)}
     </a>
   </section>
-  )}
 
   <!-- FAQ (objeciones) -->
   <section class="wrap faq">

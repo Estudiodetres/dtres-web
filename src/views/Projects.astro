@@ -5,29 +5,56 @@ import fotosInt from '../data/interiorismo.json';
 import { getContent } from '../data/i18n-content.js';
 import { ui, routes, fmt as fmtL, projectDetail } from '../i18n/index.js';
 import { srcset } from '../lib/img.js';
-import { site, featured } from '../data/content.js';
+import { site } from '../data/content.js';
 
 const { lang = 'es' } = Astro.props;
-const { allProjects, statusLabels } = getContent(lang);
+const { allProjects, statusLabels, featured } = getContent(lang);
 const t = ui[lang].projects;
 const fmt = (n) => fmtL(n, lang);
 const st = (s) => (s && statusLabels ? statusLabels[s] ?? s : s === 'En obra' || s === 'En licitación' || s === 'En viabilidad' ? 'En curso' : s);
-const es = lang === 'es';
-const filters = es ? [['todos', 'Todos'], ['completo', 'Edificio + interior'], ['patrimonio', 'Patrimonio catalogado'], ['cambio', 'Cambio de uso'], ['oficinas', 'Oficinas'], ['residencias', 'Residencial y hotel'], ['equipamientos', 'Equipamientos'], ['curso', 'En curso']] : Object.entries(t.filters);
-// Proyectos con edificio + interior (a confirmar por DTRES)
-const completo = (p) => (p.client === 'IESE Business School' && p.m2 === 1000) || p.client === 'Colegio Mayor Universitario Bonaigua' || (p.client === 'Fundació Familiar Catalana' && p.use === 'Oficinas');
-const pasos = [
-  ['01', 'Viabilidad y CAPEX', 'Qué se puede hacer con el edificio, qué licencias necesita y cuánto cuesta.'],
-  ['02', 'Rehabilitación', 'Proyecto, permisos y obra del edificio: estructura, fachadas, instalaciones y cambio de uso.'],
-  ['03', 'Arquitectura interior', 'Concepto, materiales, mobiliario a medida y FF&E.'],
-  ['04', 'Entrega', 'El activo listo para alquilar, operar o vender.'],
-];
+const X = {
+  es: {
+    eyebrow: 'Proyectos · Transformación de activos', title: 'Del edificio al último detalle.',
+    sub: 'Rehabilitamos edificios enteros y diseñamos su interior. Un solo equipo, de la licencia a la entrega lista para operar.',
+    steps: [['Viabilidad y CAPEX', 'Qué se puede hacer con el edificio, qué licencias necesita y cuánto cuesta.'], ['Rehabilitación', 'Proyecto, permisos y obra del edificio: estructura, fachadas, instalaciones y cambio de uso.'], ['Arquitectura interior', 'Concepto, materiales, mobiliario a medida y FF&E.'], ['Entrega', 'El activo listo para alquilar, operar o vender.']],
+    stepsLbl: 'Un solo equipo', claim: 'Un interlocutor, un calendario, un presupuesto.', caseLbl: 'Caso destacado',
+    seq: ['Antes', 'Obra', 'Edificio', 'Interior'],
+    repoLbl: 'Rehabilitación de edificios', proj: 'proyectos', repoTitle: 'Todos los proyectos', repoText: 'Busca un edificio parecido al tuyo: filtra por uso o por tipo de intervención.',
+    intLbl: 'Interiorismo · FF&E', intTitle: 'Arquitectura interior', intText: 'También diseñamos el interior de los edificios que transformamos: distribución, materiales, iluminación, carpintería a medida y mobiliario. Así la transformación llega hasta el último detalle y el edificio se entrega listo para usar desde el primer día.',
+    cta: '¿Tienes un edificio que transformar? Te decimos qué necesita y cuánto cuesta, del edificio al último detalle.', zoom: 'Ampliar foto',
+    filters: [['todos', 'Todos'], ['patrimonio', 'Patrimonio catalogado'], ['cambio', 'Cambio de uso'], ['oficinas', 'Oficinas'], ['residencias', 'Residencial y hotel'], ['equipamientos', 'Equipamientos'], ['curso', 'En curso']],
+  },
+  ca: {
+    eyebrow: "Projectes · Transformació d'actius", title: "De l'edifici a l'últim detall.",
+    sub: "Rehabilitem edificis sencers i en dissenyem l'interior. Un sol equip, de la llicència al lliurament a punt per operar.",
+    steps: [['Viabilitat i CAPEX', "Què es pot fer amb l'edifici, quines llicències necessita i quant costa."], ['Rehabilitació', "Projecte, permisos i obra de l'edifici: estructura, façanes, instal·lacions i canvi d'ús."], ['Arquitectura interior', 'Concepte, materials, mobiliari a mida i FF&E.'], ['Lliurament', "L'actiu a punt per llogar, operar o vendre."]],
+    stepsLbl: 'Un sol equip', claim: 'Un interlocutor, un calendari, un pressupost.', caseLbl: 'Cas destacat',
+    seq: ['Abans', 'Obra', 'Edifici', 'Interior'],
+    repoLbl: "Rehabilitació d'edificis", proj: 'projectes', repoTitle: 'Tots els projectes', repoText: "Busca un edifici semblant al teu: filtra per ús o per tipus d'intervenció.",
+    intLbl: 'Interiorisme · FF&E', intTitle: 'Arquitectura interior', intText: "També dissenyem l'interior dels edificis que transformem: distribució, materials, il·luminació, fusteria a mida i mobiliari. Així la transformació arriba fins a l'últim detall i l'edifici es lliura a punt per fer servir des del primer dia.",
+    cta: "Tens un edifici per transformar? Et diem què necessita i quant costa, de l'edifici a l'últim detall.", zoom: 'Amplia la foto',
+    filters: [['todos', 'Tots'], ['patrimonio', 'Patrimoni catalogat'], ['cambio', "Canvi d'ús"], ['oficinas', 'Oficines'], ['residencias', 'Residencial i hotel'], ['equipamientos', 'Equipaments'], ['curso', 'En curs']],
+  },
+  en: {
+    eyebrow: 'Projects · Asset transformation', title: 'From the building to the last detail.',
+    sub: 'We refurbish entire buildings and design their interiors. One team, from permits to an operation-ready handover.',
+    steps: [['Feasibility and CAPEX', 'What can be done with the building, which permits it needs and what it costs.'], ['Refurbishment', 'Design, permits and construction: structure, façades, building services and change of use.'], ['Interior architecture', 'Concept, materials, bespoke joinery and FF&E.'], ['Handover', 'The asset ready to let, operate or sell.']],
+    stepsLbl: 'One team', claim: 'One point of contact, one schedule, one budget.', caseLbl: 'Featured case',
+    seq: ['Before', 'Works', 'Building', 'Interior'],
+    repoLbl: 'Building refurbishment', proj: 'projects', repoTitle: 'All projects', repoText: 'Find a building like yours: filter by use or type of intervention.',
+    intLbl: 'Interior design · FF&E', intTitle: 'Interior architecture', intText: 'We also design the interiors of the buildings we transform: layout, materials, lighting, bespoke joinery and furniture. So the transformation reaches the last detail and the building is handed over ready to use from day one.',
+    cta: 'Have a building to transform? We tell you what it needs and what it costs, from the building to the last detail.', zoom: 'Enlarge photo',
+    filters: [['todos', 'All'], ['patrimonio', 'Listed heritage'], ['cambio', 'Change of use'], ['oficinas', 'Offices'], ['residencias', 'Residential and hotel'], ['equipamientos', 'Facilities'], ['curso', 'In progress']],
+  },
+}[lang];
+const filters = X.filters;
+const pasos = X.steps.map(([h, p], i) => [String(i + 1).padStart(2, '0'), h, p]);
 const c = featured.case;
 const caso = [
-  { img: '/img/iese-l-inicio.jpg', lbl: 'Antes', alt: 'IESE Edificio L antes de la obra' },
-  { img: '/img/iese-l-obra.jpg', lbl: 'Obra', alt: 'IESE Edificio L durante la obra' },
-  { img: '/img/hero-iese-d.jpg', lbl: 'Edificio', alt: 'IESE Edificio L rehabilitado' },
-  { img: '/img/hero-iese-in2-d.jpg', lbl: 'Interior', alt: 'Interior del IESE Edificio L' },
+  { img: '/img/iese-l-inicio.jpg', lbl: X.seq[0], alt: 'IESE Edificio L antes de la obra' },
+  { img: '/img/iese-l-obra.jpg', lbl: X.seq[1], alt: 'IESE Edificio L durante la obra' },
+  { img: '/img/hero-iese-d.jpg', lbl: X.seq[2], alt: 'IESE Edificio L rehabilitado' },
+  { img: '/img/hero-iese-in2-d.jpg', lbl: X.seq[3], alt: 'Interior del IESE Edificio L' },
 ];
 const total = allProjects.reduce((a, p) => a + (p.m2 || 0), 0);
 const m2 = (p) => (p.m2 ? ` · ${fmt(p.m2)} m²` : '');
@@ -38,31 +65,12 @@ const listLd = {
 ---
 <Base title={t.metaTitle} description={t.metaDesc(allProjects.length, fmt(Math.floor(total / 1000) * 1000))} jsonLd={[listLd]} lang={lang} alternates={routes.projects}>
   <section class="wrap pj-hero">
-    <p class="lbl">{es ? 'Proyectos · Transformación de activos' : t.eyebrow}</p>
-    <h1>{es ? 'Del edificio al último detalle.' : t.title}</h1>
-    <p class="pj-hero__sub">{es ? 'Rehabilitamos edificios enteros y diseñamos su interior. Un solo equipo, de la licencia a la entrega lista para operar.' : t.sub}</p>
+    <p class="lbl">{t.eyebrow}</p>
+    <h1>{t.title}</h1>
+    <p class="pj-hero__sub">{t.sub}</p>
   </section>
-
-  {es && (
-  <section class="wrap pj-steps" aria-label="Un solo equipo">
-    <ol>{pasos.map(([n, h, p]) => <li><span class="pj-steps__n">{n}</span><strong>{h}</strong><span>{p}</span></li>)}</ol>
-    <p class="pj-steps__claim">Un interlocutor, un calendario, un presupuesto.</p>
-  </section>
-
-  <section id="casos" class="wrap pj-case">
-    <div class="pj-sec__head"><p class="lbl">Caso destacado · Edificio + interior</p><h2>{c.title}</h2><p>{c.subtitle}</p></div>
-    <div class="pj-case__seq">
-      {caso.map((x, i) => <figure><img class="ph" src={x.img} srcset={srcset(x.img)} sizes="(min-width: 860px) 25vw, 50vw" alt={x.alt} loading="lazy" /><figcaption><span>{String(i + 1).padStart(2, '0')}</span>{x.lbl}</figcaption></figure>)}
-    </div>
-    <div class="pj-case__body">
-      <div class="pj-case__fig">{c.figures.map((f) => <div><strong>{f.n}</strong><span>{f.t}</span><small>{f.s}</small></div>)}</div>
-      <div class="pj-case__txt">{c.steps.map((s) => <p><span class="lbl">{s.label}</span>{s.text}</p>)}</div>
-    </div>
-  </section>
-  )}
 
   <section id="arquitectura" class="wrap pj">
-    {es && <div class="pj-sec__head"><p class="lbl">Rehabilitación de edificios · {allProjects.length} proyectos</p><h2>Todos los proyectos</h2><p>Busca un edificio parecido al tuyo: filtra por uso o por tipo de intervención. La etiqueta <b>Edificio + interior</b> marca los proyectos en los que hicimos la rehabilitación y el interiorismo.</p></div>}
     <div class="pj__filters" role="group" aria-label={t.filterLabel}>
       {filters.map(([k, l], i) => <button type="button" data-f={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
     </div>
@@ -72,7 +80,7 @@ const listLd = {
     </div>
     <div class="pj__grid">
       {allProjects.map((p) => (
-        <article data-completo={completo(p) ? '1' : '0'} data-cat={p.cat} data-heritage={p.heritage ? '1' : '0'} data-cambio={p.tag === 'Cambio de uso' ? '1' : '0'} data-curso={p.status ? '1' : '0'} class={p.img ? '' : 'noimg'}>
+        <article data-cat={p.cat} data-heritage={p.heritage ? '1' : '0'} data-cambio={p.tag === 'Cambio de uso' ? '1' : '0'} data-curso={p.status ? '1' : '0'} class={p.img ? '' : 'noimg'}>
           {p.img && p.slug
             ? <div class={p.ba ? 'pj__media ba' : 'pj__media'}><a class="pj__link" href={`${routes.projects[lang]}${p.slug}/`}><img class={p.bw ? "ph bw" : "ph"} src={p.img} srcset={srcset(p.img)} sizes="(min-width: 860px) 33vw, 50vw" alt={`${p.use} · ${p.client}`} width="600" height="750" loading="lazy" />{p.ba && <img class="ph ba__before" src={`/img/wpc-${p.ba}-antes.jpg`} srcset={srcset(`/img/wpc-${p.ba}-antes.jpg`)} sizes="(min-width: 860px) 33vw, 50vw" alt={`${projectDetail[lang].before} · ${p.client}`} width="600" height="750" loading="lazy" />}</a>{p.ba && <button class="ba__toggle" type="button" aria-pressed="false"><span>{projectDetail[lang].before}</span><span>{projectDetail[lang].after}</span></button>}</div>
             : p.img
@@ -80,20 +88,18 @@ const listLd = {
             : <div class="pj__ph"><span>{st(p.status) ?? t.project}</span>{p.m2 && <strong>{fmt(p.m2)} m²</strong>}</div>}
           <h2>{p.slug ? <a href={`${routes.projects[lang]}${p.slug}/`}>{p.use}{m2(p)}</a> : <>{p.use}{m2(p)}</>}</h2>
           <p>{p.client}</p>
-          {es && completo(p) && <span class="pj-badge">Edificio + interior</span>}
           {(p.heritage || p.tag || (p.img && p.status)) && <span class="lbl">{[p.img && st(p.status), p.tag && st(p.tag), p.heritage && t.heritage].filter(Boolean).join(' · ')}</span>}
         </article>
       ))}
     </div>
   </section>
 
-  {lang === 'es' && (
   <section id="interiorismo" class="wrap pj-int">
-    <div class="pj-sec__head"><p class="lbl">Interiorismo · FF&E</p><h2>Arquitectura interior</h2><p>También diseñamos el interior de los edificios que transformamos: distribución, materiales, iluminación, carpintería a medida y mobiliario. Así la transformación llega hasta el último detalle y el edificio se entrega listo para usar desde el primer día.</p></div>
+    <div class="pj-sec__head"><p class="lbl">{X.intLbl}</p><h2>{X.intTitle}</h2><p>{X.intText}</p></div>
     <div class="pj__grid pj-more">
       {fotosInt.map((f) => (
         <article>
-          <button type="button" class="pj-more__btn" data-full={`/img/int/${f.id}.webp`} data-cap="" aria-label="Ampliar foto"><img class="ph" src={`/img/int/${f.id}-45.webp`} alt={`Arquitectura interior · ${f.proyecto} · DTRES`} width="600" height="750" loading="lazy" decoding="async" /></button>
+          <button type="button" class="pj-more__btn" data-full={`/img/int/${f.id}.webp`} data-cap="" aria-label={X.zoom}><img class="ph" src={`/img/int/${f.id}-45.webp`} alt={`Arquitectura interior · ${f.proyecto} · DTRES`} width="600" height="750" loading="lazy" decoding="async" /></button>
         </article>
       ))}
     </div>
@@ -104,11 +110,10 @@ const listLd = {
     <button type="button" class="in-lb__nav in-lb__next" aria-label="Siguiente">›</button>
   </dialog>
   </section>
-  )}
 
   <section id="contacto" class="dark">
     <div class="wrap pj-cta">
-      <h2>{es ? '¿Tienes un edificio que transformar? Te decimos qué necesita y cuánto cuesta, del edificio al último detalle.' : ui[lang].home.ctaTitle}</h2>
+      <h2>{X.cta}</h2>
       <ContactForm origen="proyectos" lang={lang} />
     </div>
   </section>
@@ -120,7 +125,7 @@ const listLd = {
     const f = b.dataset.f;
     btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     items.forEach((it) => {
-      const show = f === 'todos' || (f === 'completo' ? it.dataset.completo === '1' : false) || (f === 'curso' ? it.dataset.curso === '1' : f === 'patrimonio' ? it.dataset.heritage === '1' : f === 'cambio' ? it.dataset.cambio === '1' : it.dataset.cat === f);
+      const show = f === 'todos' || (f === 'curso' ? it.dataset.curso === '1' : f === 'patrimonio' ? it.dataset.heritage === '1' : f === 'cambio' ? it.dataset.cambio === '1' : it.dataset.cat === f);
       it.hidden = !show;
     });
     const wp = document.querySelector('.pj__wp');
@@ -214,7 +219,7 @@ const listLd = {
   .pj-case__txt { display: flex; flex-direction: column; gap: 16px; }
   .pj-case__txt p { display: grid; grid-template-columns: 140px 1fr; gap: 16px; font-size: 16px; line-height: 1.5; }
   @media (max-width: 860px) { .pj-case__body { grid-template-columns: 1fr; } .pj-case__txt p { grid-template-columns: 1fr; gap: 4px; } }
-  .pj-badge { align-self: flex-start; font-size: 12px; letter-spacing: .06em; padding: 5px 10px; background: #202124; color: #eaeae4; }
+  /* .pj-badge */ .x-unused { align-self: flex-start; font-size: 12px; letter-spacing: .06em; padding: 5px 10px; background: #202124; color: #eaeae4; }
   .pj__grid.pj-more { gap: 24px; }
   .in-lb figcaption:empty { display: none; }
   .pj-more__btn { padding: 0; border: 0; background: none; cursor: zoom-in; display: block; width: 100%; }
