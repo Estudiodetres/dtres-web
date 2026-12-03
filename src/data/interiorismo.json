@@ -1,170 +1,274 @@
 [
  {
   "id": "int-01",
-  "tipo": "Vivienda",
-  "zona": "Sant Gervasi",
-  "w": 1067,
-  "h": 1600
+  "proyecto": "Piso Pau Claris"
  },
  {
   "id": "int-02",
-  "tipo": "Vivienda",
-  "zona": "Sant Antoni",
-  "w": 1067,
-  "h": 1600
+  "proyecto": "Piso Pau Claris"
  },
  {
   "id": "int-03",
-  "tipo": "Vivienda",
-  "zona": "Sant Cugat",
-  "w": 1066,
-  "h": 1600
+  "proyecto": "Piso Muntaner"
  },
  {
   "id": "int-04",
-  "tipo": "Vivienda",
-  "zona": "Sant Antoni",
-  "w": 1600,
-  "h": 1067
+  "proyecto": "Piso Muntaner"
  },
  {
   "id": "int-05",
-  "tipo": "Vivienda",
-  "zona": "Sant Gervasi",
-  "w": 1067,
-  "h": 1600
+  "proyecto": "Piso Muntaner"
  },
  {
   "id": "int-06",
-  "tipo": "Vivienda",
-  "zona": "Eixample",
-  "w": 1067,
-  "h": 1600
+  "proyecto": "Piso Tamarit"
  },
  {
   "id": "int-07",
-  "tipo": "Vivienda",
-  "zona": "Sant Cugat",
-  "w": 1066,
-  "h": 1600
+  "proyecto": "Piso Tamarit"
  },
  {
   "id": "int-08",
-  "tipo": "Casa",
-  "zona": "Tossa de Mar",
-  "w": 1067,
-  "h": 1600
+  "proyecto": "Piso Tamarit"
  },
  {
   "id": "int-09",
-  "tipo": "Vivienda",
-  "zona": "Sant Gervasi",
-  "w": 1067,
-  "h": 1600
+  "proyecto": "Piso Tamarit"
  },
  {
   "id": "int-10",
-  "tipo": "Vivienda",
-  "zona": "Sant Antoni",
-  "w": 1600,
-  "h": 1067
+  "proyecto": "Piso Sant Magí 2"
  },
  {
   "id": "int-11",
-  "tipo": "Vivienda",
-  "zona": "Eixample",
-  "w": 1600,
-  "h": 1067
+  "proyecto": "Piso Can Picanyol"
  },
  {
   "id": "int-12",
-  "tipo": "Vivienda",
-  "zona": "Sant Antoni",
-  "w": 1067,
-  "h": 1600
+  "proyecto": "Piso Can Picanyol"
  },
  {
   "id": "int-13",
-  "tipo": "Vivienda",
-  "zona": "Barcelona",
-  "w": 1067,
-  "h": 1600
+  "proyecto": "Piso Can Picanyol"
  },
  {
   "id": "int-14",
-  "tipo": "Vivienda",
-  "zona": "Eixample",
-  "w": 1600,
-  "h": 1067
+  "proyecto": "Piso Sant Magí 1"
  },
  {
   "id": "int-15",
-  "tipo": "Vivienda",
-  "zona": "Barcelona",
-  "w": 1600,
-  "h": 1067
+  "proyecto": "Casa Tossa"
  },
  {
   "id": "int-16",
-  "tipo": "Vivienda",
-  "zona": "Barcelona",
-  "w": 1067,
-  "h": 1600
+  "proyecto": "Casa Tossa"
  },
  {
   "id": "int-17",
-  "tipo": "Vivienda",
-  "zona": "Eixample",
-  "w": 1600,
-  "h": 1067
+  "proyecto": "Casa Tossa"
  },
  {
   "id": "int-18",
-  "tipo": "Vivienda",
-  "zona": "Sant Antoni",
-  "w": 1600,
-  "h": 1067
+  "proyecto": "IESE · Edificio L"
  },
  {
   "id": "int-19",
-  "tipo": "Vivienda",
-  "zona": "Eixample",
-  "w": 1067,
-  "h": 1600
+  "proyecto": "IESE · Edificio L"
  },
  {
   "id": "int-20",
-  "tipo": "Vivienda",
-  "zona": "Eixample",
-  "w": 1067,
-  "h": 1600
+  "proyecto": "IESE · Edificio A"
  },
  {
   "id": "int-21",
-  "tipo": "Vivienda",
-  "zona": "Sant Antoni",
-  "w": 1067,
-  "h": 1600
+  "proyecto": "IESE · Edificio A"
  },
  {
   "id": "int-22",
-  "tipo": "Vivienda",
-  "zona": "Eixample",
-  "w": 1600,
-  "h": 1067
+  "proyecto": "IESE · Edificio A"
  },
  {
   "id": "int-23",
-  "tipo": "Vivienda",
-  "zona": "Eixample",
-  "w": 1067,
-  "h": 1600
+  "proyecto": "Amelia Hub"
  },
  {
   "id": "int-24",
-  "tipo": "Vivienda",
-  "zona": "Barcelona",
-  "w": 1067,
-  "h": 1600
+  "proyecto": "Amelia Hub"
+ },
+ {
+  "id": "int-25",
+  "proyecto": "Amelia Hub"
+ },
+ {
+  "id": "int-26",
+  "proyecto": "Papiol"
+ },
+ {
+  "id": "int-27",
+  "proyecto": "Papiol"
+ },
+ {
+  "id": "int-28",
+  "proyecto": "Papiol"
+ },
+ {
+  "id": "int-29",
+  "proyecto": "Papiol"
+ },
+ {
+  "id": "int-30",
+  "proyecto": "OIP"
+ },
+ {
+  "id": "int-31",
+  "proyecto": "OIP"
+ },
+ {
+  "id": "int-32",
+  "proyecto": "OIP"
+ },
+ {
+  "id": "int-33",
+  "proyecto": "OIP"
+ },
+ {
+  "id": "int-34",
+  "proyecto": "Mier Abogados"
+ },
+ {
+  "id": "int-35",
+  "proyecto": "Mier Abogados"
+ },
+ {
+  "id": "int-36",
+  "proyecto": "Mier Abogados"
+ },
+ {
+  "id": "int-37",
+  "proyecto": "Mier Abogados"
+ },
+ {
+  "id": "int-38",
+  "proyecto": "Frankie (Triple A)"
+ },
+ {
+  "id": "int-39",
+  "proyecto": "Frankie (Triple A)"
+ },
+ {
+  "id": "int-40",
+  "proyecto": "Frankie (Triple A)"
+ },
+ {
+  "id": "int-41",
+  "proyecto": "Frankie (Triple A)"
+ },
+ {
+  "id": "int-42",
+  "proyecto": "Estudio DTRES"
+ },
+ {
+  "id": "int-43",
+  "proyecto": "Estudio DTRES"
+ },
+ {
+  "id": "int-44",
+  "proyecto": "Estudio DTRES"
+ },
+ {
+  "id": "int-45",
+  "proyecto": "Colegio Mayor Pedralbes"
+ },
+ {
+  "id": "int-46",
+  "proyecto": "Colegio Mayor Pedralbes"
+ },
+ {
+  "id": "int-47",
+  "proyecto": "Residencia Carena"
+ },
+ {
+  "id": "int-48",
+  "proyecto": "Residencia Carena"
+ },
+ {
+  "id": "int-49",
+  "proyecto": "Residencia Carena"
+ },
+ {
+  "id": "int-50",
+  "proyecto": "Residencia Carena"
+ },
+ {
+  "id": "int-51",
+  "proyecto": "Residencia Lesseps"
+ },
+ {
+  "id": "int-52",
+  "proyecto": "Residencia Lesseps"
+ },
+ {
+  "id": "int-53",
+  "proyecto": "Club Juvenil Carena"
+ },
+ {
+  "id": "int-54",
+  "proyecto": "Club Juvenil Carena"
+ },
+ {
+  "id": "int-55",
+  "proyecto": "Piso Pau Claris"
+ },
+ {
+  "id": "int-56",
+  "proyecto": "Piso Pau Claris"
+ },
+ {
+  "id": "int-57",
+  "proyecto": "Piso Pau Claris"
+ },
+ {
+  "id": "int-58",
+  "proyecto": "Piso Sant Magí 2"
+ },
+ {
+  "id": "int-59",
+  "proyecto": "Piso Sant Magí 2"
+ },
+ {
+  "id": "int-60",
+  "proyecto": "Piso Sant Magí 2"
+ },
+ {
+  "id": "int-61",
+  "proyecto": "Casa Tossa"
+ },
+ {
+  "id": "int-62",
+  "proyecto": "IESE · Edificio L"
+ },
+ {
+  "id": "int-63",
+  "proyecto": "IESE · Edificio L"
+ },
+ {
+  "id": "int-64",
+  "proyecto": "Papiol"
+ },
+ {
+  "id": "int-65",
+  "proyecto": "Papiol"
+ },
+ {
+  "id": "int-66",
+  "proyecto": "Papiol"
+ },
+ {
+  "id": "int-67",
+  "proyecto": "Colegio Mayor Pedralbes"
+ },
+ {
+  "id": "int-68",
+  "proyecto": "Colegio Mayor Pedralbes"
  }
 ]

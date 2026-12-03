@@ -212,7 +212,7 @@ const heroSizes = '(min-width: 1680px) 1520px, (min-width: 1280px) 1232px, calc(
       <a class="intx__more" href={`${routes.projects[lang]}#interiorismo`}>Ver nuestra experiencia en interiorismo →</a>
     </div>
     <a class="intx__imgs" href={`${routes.projects[lang]}#interiorismo`} aria-label="Ver interiorismo">
-      {['int-04', 'int-14', 'int-12'].map((n) => <img class="ph" src={`/img/int/${n}-sq.webp`} alt="Interiorismo de vivienda · DTRES" width="800" height="800" loading="lazy" />)}
+      {['int-01', 'int-18', 'int-15'].map((n) => <img class="ph" src={`/img/int/${n}-45.webp`} alt="Arquitectura interior · DTRES" width="720" height="900" loading="lazy" />)}
     </a>
   </section>
   )}
@@ -431,6 +431,6 @@ const heroSizes = '(min-width: 1680px) 1520px, (min-width: 1280px) 1232px, calc(
   .intx__body p:not(.lbl) { font-size: 17px; line-height: 1.5; color: var(--text2); max-width: 46ch; }
   .intx__more { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; padding-block: 10px; align-self: flex-start; }
   .intx__imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .intx__imgs img { aspect-ratio: 1; display: block; }
+  .intx__imgs img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; display: block; }
   @media (max-width: 860px) { .intx { grid-template-columns: 1fr; } }
 </style>
