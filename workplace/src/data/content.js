@@ -20,8 +20,8 @@ export const hero = {
   eyebrow: 'Oficinas para empresas en crecimiento · Barcelona',
   title: 'Ayudamos a encontrar y transformar vuestras próximas oficinas',
   subtitle: 'Nos ocupamos de todo a precio y plazo cerrado.',
-  image: { src: '/img/pj-amelia.jpg', alt: 'Oficina de Amelia Hub diseñada y construida por DTRES' },
-  before: { src: '/img/wpc-amelia-antes.jpg', alt: 'Nave de Amelia Hub antes de la reforma de DTRES' },
+  image: { src: '/img/hero-papiol.jpg', alt: 'Oficinas y showroom de Papiol diseñados y construidos por DTRES' },
+  before: { src: '/img/wpc-papiol-antes.jpg', alt: 'Oficinas de Papiol antes de la reforma de DTRES' },
   promises: [
     { title: 'Un único interlocutor', text: 'Nos ocupamos de todo el proceso por ti.' },
     { title: 'Plazo y precio cerrado', text: 'Compromiso por contrato.' },
