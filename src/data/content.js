@@ -168,7 +168,7 @@ export const reviews = [
 
 export const team = {
   title: 'Un solo interlocutor. Un equipo completo detrás.',
-  text: 'Hablas con una sola persona de principio a fin. Detrás, un equipo de 12 personas en Barcelona: arquitectos, interioristas, modeladores 3D y un BIM manager, con ingeniería, arquitectura técnica y constructora de confianza. Todo el equipo trabaja en BIM: lo usamos para modelar el edificio y como fuente de información para el diseño y la construcción. Diseñamos, tramitamos y dirigimos la obra, de la primera visita a la entrega de llaves.',
+  text: 'Hablas con una sola persona de principio a fin. Detrás, un equipo de 13 personas en Barcelona: arquitectos, interioristas, modeladores 3D y un BIM manager, con ingeniería, arquitectura técnica y constructora de confianza. Todo el equipo trabaja en BIM: lo usamos para modelar el edificio y como fuente de información para el diseño y la construcción. Diseñamos, tramitamos y dirigimos la obra, de la primera visita a la entrega de llaves.',
   image: { src: '/img/equipo.jpg', alt: 'Equipo de DTRES trabajando en el estudio de Barcelona' },
   partners: [
     { name: 'Nacho Vallhonrat', role: 'Arquitecto, socio cofundador', title: 'Director de Estrategia y Adquisición', note: 'Profesor de la Escuela de Arquitectura UIC', img: '/img/nacho.jpg', linkedin: 'https://www.linkedin.com/in/nacho-vallhonrat-garcia-valdecasas' },
@@ -184,6 +184,7 @@ export const people = {
     { name: 'Arnau Carbó', role: 'Director de Proyecto y Diseño', sub: 'Arquitecto senior', note: 'Profesor de la Escuela de Arquitectura UIC' },
     { name: 'Miquel Marquès', role: 'Director de Proyecto y BIM Manager', sub: 'Arquitecto senior' },
     { name: 'Marta Cusí', role: 'Responsable de Diseño de Interiores', sub: 'Interiorista' },
+    { name: 'Gemma Campillo', role: 'Responsable de Marca y Marketing Digital', sub: 'Especialista en marca y hospitality' },
     { name: 'Blanca de Prat', role: 'Arquitectura y diseño de interiores', sub: 'Arquitecta junior' },
     { name: 'Sofía Egido', role: 'Arquitectura y diseño de interiores', sub: 'Arquitecta junior' },
     { name: 'Andrea Peña', role: 'Modeladora 3D' },
