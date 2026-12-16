@@ -168,7 +168,7 @@ export const reviews = [
 
 export const team = {
   title: 'Un solo interlocutor. Un equipo completo detrás.',
-  text: 'Hablas con una sola persona de principio a fin. Detrás, un equipo de 13 personas en Barcelona: arquitectos, interioristas, modeladores 3D y un BIM manager, con ingeniería, arquitectura técnica y constructora de confianza. Todo el equipo trabaja en BIM: lo usamos para modelar el edificio y como fuente de información para el diseño y la construcción. Diseñamos, tramitamos y dirigimos la obra, de la primera visita a la entrega de llaves.',
+  text: 'Hablas con una sola persona de principio a fin. Detrás, un equipo de 12 personas en Barcelona: arquitectos, interioristas, modeladores 3D y un BIM manager, con ingeniería, arquitectura técnica y constructora de confianza. Todo el equipo trabaja en BIM: lo usamos para modelar el edificio y como fuente de información para el diseño y la construcción. Diseñamos, tramitamos y dirigimos la obra, de la primera visita a la entrega de llaves.',
   image: { src: '/img/equipo.jpg', alt: 'Equipo de DTRES trabajando en el estudio de Barcelona' },
   partners: [
     { name: 'Nacho Vallhonrat', role: 'Arquitecto, socio cofundador', title: 'Director de Estrategia y Adquisición', note: 'Profesor de la Escuela de Arquitectura UIC', img: '/img/nacho.jpg', linkedin: 'https://www.linkedin.com/in/nacho-vallhonrat-garcia-valdecasas' },
@@ -189,7 +189,6 @@ export const people = {
     { name: 'Sofía Egido', role: 'Arquitectura y diseño de interiores', sub: 'Arquitecta junior' },
     { name: 'Andrea Peña', role: 'Modeladora 3D' },
     { name: 'Natasha Schnippenkoetter', role: 'Modeladora 3D' },
-    { name: 'Eliana Mullis', role: 'Modeladora 3D' },
   ],
   partners: [
     { name: 'Pere Rams', role: 'Ingeniero' },

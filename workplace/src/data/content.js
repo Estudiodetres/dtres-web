@@ -135,7 +135,6 @@ export const team = {
     { name: 'Blanca de Prat', role: 'Arquitectura y diseño de interiores', img: '/img/tm-blanca.jpg' },
     { name: 'Andrea Peña', role: 'Modeladora 3D', img: '/img/tm-andrea.jpg' },
     { name: 'Natasha Schnippenkoetter', role: 'Modeladora 3D', img: '/img/tm-natasha.jpg' },
-    { name: 'Eliana Mullis', role: 'Modeladora 3D', img: '/img/tm-eliana.jpg' },
   ],
 };
 
@@ -314,7 +313,7 @@ export const phases = [
 ];
 export const dtresTeam = {
   "title": "Un solo interlocutor. Un equipo completo detrás.",
-  "text": "Hablas con una sola persona de principio a fin. Detrás, un equipo de 13 personas en Barcelona: arquitectos, interioristas, modeladores 3D y un BIM manager, con ingeniería, arquitectura técnica y constructora de confianza. Todo el equipo trabaja en BIM: lo usamos para modelar el edificio y como fuente de información para el diseño y la construcción. Diseñamos, tramitamos y dirigimos la obra, de la primera visita a la entrega de llaves.",
+  "text": "Hablas con una sola persona de principio a fin. Detrás, un equipo de 12 personas en Barcelona: arquitectos, interioristas, modeladores 3D y un BIM manager, con ingeniería, arquitectura técnica y constructora de confianza. Todo el equipo trabaja en BIM: lo usamos para modelar el edificio y como fuente de información para el diseño y la construcción. Diseñamos, tramitamos y dirigimos la obra, de la primera visita a la entrega de llaves.",
   "image": {
     "src": "/img/equipo.jpg",
     "alt": "Equipo de DTRES trabajando en el estudio de Barcelona"
